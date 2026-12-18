@@ -754,41 +754,28 @@ simultaneously on separate processing resources. Node.js asynchronous
 I/O supports concurrency; Worker Threads can provide parallel JavaScript
 execution.
 
-## 12. Day 2 assessment record
+## 12. Day 2 knowledge review
 
-### Initial assessment
+The first review showed that these concepts needed more attention:
 
-**Score: 36/80 (45%)**
+- Which operations use the libuv worker pool and which use OS-level networking.
+- What happens when all libuv workers are busy.
+- How to configure `UV_THREADPOOL_SIZE`.
+- The distinction between concurrency and parallelism.
 
-  Question                              Score
-  ------------------------------- -----------
-  libuv responsibility                   7/10
-  Thread-pool behavior                   6/10
-  APIs using thread pool                 7/10
-  HTTP network I/O                       0/10
-  Thread-pool starvation                 0/10
-  `UV_THREADPOOL_SIZE`                   3/10
-  libuv pool vs PostgreSQL pool          9/10
-  Concurrency vs parallelism             4/10
-  **Total**                         **36/80**
+### Reinforcement discussion
 
-The individual marks add up to 36/80. The earlier 43/80 total was a
-calculation error; 36/80 is the corrected score.
+The follow-up discussion clarified the important scenarios:
 
-### Reinforcement assessment
+- A large number of incoming HTTP requests does not mean every request is submitted to the libuv worker pool.
+- If all worker-pool threads are occupied by expensive `crypto.pbkdf2()` operations, a later `fs.readFile()` operation may wait for a worker to become available.
+- Concurrency means tasks can make progress over overlapping periods; parallelism means tasks execute simultaneously on separate processing resources.
 
-After reviewing the mistakes, the learner answered three reinforcement
-questions:
+### Concepts to remember
 
-  Topic                                               Score
-  --------------------------------------- -----------------
-  100 HTTP requests and libuv pool                   8.5/10
-  Four PBKDF2 tasks and `fs.readFile()`               10/10
-  Concurrency vs parallelism                         8.5/10
-  **Total**                                 **27/30 (90%)**
+The key distinction is the resource doing the work. Network I/O, filesystem work, JavaScript execution, and database query execution do not all use the same thread or pool.
 
-**Result:** Passed the Day 2 reinforcement check and was approved to
-continue to Day 3.
+**Learning status:** The reinforcement discussion clarified the main gaps. Continue to revise these distinctions while studying later Node.js internals.
 
 ## 13. Day 2 resources
 
@@ -1279,41 +1266,34 @@ CPU-intensive parsing, aggregation, and analysis. Results would be
 stored in PostgreSQL, with job status available to the client. For
 durable long-running processing, I would consider a background queue.
 
-## 13. Day 3 assessment record
+## 13. Day 3 knowledge review
 
-**Score: 43/60 (71.7%)**
+### What is understood
 
-  Question                                   Score
-  ------------------------------------ -----------
-  Blocking vs non-blocking I/O                7/10
-  `fs.promises.readFile()` internals          7/10
-  `fetch()` and libuv                         6/10
-  CPU-intensive calculation                   9/10
-  async/await and blocking                    8/10
-  CDR analyzer architecture                   6/10
-  **Total**                              **43/60**
+- Synchronous CPU-heavy JavaScript blocks the main JavaScript thread.
+- Other request callbacks can be delayed while that work is running.
+- Worker Threads are an option for CPU-intensive JavaScript.
+- `async` and `await` do not automatically move work to another thread.
 
-### Assessment feedback
+### Concepts to strengthen
 
-**Strengths:**
+- Non-blocking work does not always run on a worker thread.
+- Network I/O generally uses operating-system asynchronous networking.
+- `fs.promises.readFile()` returns a Promise; asynchronous filesystem work commonly uses the libuv worker pool.
+- A large-file processing design should include Streams, chunking, bounded workers, backpressure, and controlled database writes.
 
--   Understands why synchronous CPU work blocks other requests.
--   Correctly identified Worker Threads as an option for CPU-intensive
-    work.
--   Understands that `async/await` does not automatically make CPU-heavy
-    work non-blocking.
+### CDR analyzer design reminder
 
-**Topics to strengthen:**
+For a large CDR-processing workload:
 
--   Explain that non-blocking work does not always run on a worker
-    thread.
--   Explain the OS-level asynchronous networking path.
--   Explain the Promise lifecycle for `fs.promises.readFile()`.
--   Design complete large-file processing pipelines using Streams,
-    bounded workers, backpressure, and job status.
+1. Keep request validation and job orchestration lightweight.
+2. Use Streams to read large files in manageable chunks.
+3. Use a bounded worker pool for CPU-intensive parsing and aggregation.
+4. Control how quickly chunks are produced and consumed with backpressure.
+5. Store job progress and results.
+6. Consider a durable background queue when jobs must survive process restarts.
 
-**Readiness:** Approved to proceed to Day 4 --- Worker Threads. Continue
-revising the CDR analyzer architecture example.
+**Learning status:** Ready to continue to Day 4 — Worker Threads. Keep revisiting the architecture and the I/O execution paths as the next lessons build on them.
 
 ## 14. Day 3 resources
 
@@ -1394,23 +1374,16 @@ flowchart TD
 
 ------------------------------------------------------------------------
 
-# Assessment and progress record
+# Learning progress
 
-  ------------------------------------------------------------------------
-  Day              Topic                       Assessment Status
-  ---------------- ---------------- --------------------- ----------------
-  1                Runtime and            No formal score Studied
-                   Event Loop            recorded in this 
-                                                   README 
+| Day | Topic | Learning status |
+|---|---|---|
+| 1 | Runtime and Event Loop | Studied |
+| 2 | libuv and Thread Pool | Studied; reinforcement concepts reviewed |
+| 3 | Async I/O and Performance | Studied; ready to continue |
+| 4 | Worker Threads | Upcoming |
 
-  2                libuv and Thread       Initial: 36/80; Passed
-                   Pool              reinforcement: 27/30 reinforcement
-
-  3                Async I/O and            43/60 (71.7%) Approved for Day
-                   Performance                            4
-
-  4                Worker Threads             Not started Upcoming
-  ------------------------------------------------------------------------
+Use this section to record topics completed, concepts that need revision, practical work completed, and questions to revisit. It is a study log, not a scorecard.
 
 ## Overall learning principles
 
@@ -1520,5 +1493,5 @@ The next daily notes will cover:
 **Daily notes convention for upcoming modules:** Each lesson will be
 added as a new `Day N` section in this README, including diagrams,
 detailed explanations, runnable code, practical exercises, interview
-questions with model answers, assessment results, and
+questions with model answers, knowledge-review notes, and
 documentation/YouTube resources.
