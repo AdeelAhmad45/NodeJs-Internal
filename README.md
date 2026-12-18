@@ -21,7 +21,7 @@ facilities, and protects backend responsiveness.
 -   [How to use this README](#how-to-use-this-readme)
 -   [Day 1 — Node.js Runtime and Event Loop](#day-1-nodejs-runtime-and-event-loop)
 -   [Day 2 — libuv and the Thread Pool](#day-2-libuv-and-the-thread-pool)
--   [Day 3 — Async I/O and Performance](#day-3-async-io-and-performance)
+-   [Day 3 — Async I/O and Performance](#day-3-async-io-non-blocking-io-and-performance)
 -   [Combined interview revision](#combined-interview-revision)
 -   [Learning progress](#learning-progress)
 -   [Practical exercises](#practical-exercises)
