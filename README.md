@@ -19,14 +19,11 @@ facilities, and protects backend responsiveness.
 ## Table of contents
 
 -   [How to use this README](#how-to-use-this-readme)
--   [Day 1 --- Node.js runtime and event
-    loop](#day-1--nodejs-runtime-and-event-loop)
--   [Day 2 --- libuv and the thread
-    pool](#day-2--libuv-and-the-thread-pool)
--   [Day 3 --- Async I/O and
-    performance](#day-3--async-io-and-performance)
+-   [Day 1 — Node.js Runtime and Event Loop](#day-1-nodejs-runtime-and-event-loop)
+-   [Day 2 — libuv and the Thread Pool](#day-2-libuv-and-the-thread-pool)
+-   [Day 3 — Async I/O and Performance](#day-3-async-io-and-performance)
 -   [Combined interview revision](#combined-interview-revision)
--   [Assessment and progress record](#assessment-and-progress-record)
+-   [Learning progress](#learning-progress)
 -   [Practical exercises](#practical-exercises)
 -   [Learning resources](#learning-resources)
 
@@ -64,7 +61,7 @@ every asynchronous operation goes to the libuv thread pool.
 
 ------------------------------------------------------------------------
 
-# Day 1 --- Node.js Runtime and Event Loop
+# Day 1 Node.js Runtime and Event Loop
 
 ## 1. Learning objectives
 
@@ -392,7 +389,7 @@ loop on a production server.
 
 ------------------------------------------------------------------------
 
-# Day 2 --- libuv and the Thread Pool
+# Day 2 libuv and the Thread Pool
 
 ## 1. Learning objectives
 
@@ -795,7 +792,7 @@ The key distinction is the resource doing the work. Network I/O, filesystem work
 
 ------------------------------------------------------------------------
 
-# Day 3 --- Async I/O, Non-Blocking I/O, and Performance
+# Day 3 Async I/O, Non-Blocking I/O, and Performance
 
 ## 1. Learning objectives
 
